@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --nbw: 9;
+  --nbh: 6;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+body {
+  background-color: black;
+  display: grid;
+  grid-template-columns: repeat(var(--nbw), 1fr);
+  grid-template-rows: repeat(var(--nbh), 1fr);
+  margin: 0;
+  overflow: hidden;
+}
+.bottom-mask {
+  background-color: black;
+  bottom: 0;
+  height: 15px;
+  left: 0;
+  position: fixed;
+  width: 100%;
+  z-index: 1;
+}
+.cell {
+  background-color: skyblue;
+}
