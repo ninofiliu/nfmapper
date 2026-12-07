@@ -51,6 +51,8 @@ const state = Array(nbw)
 
 const alwaysBlack = [{ x: 0, y: 0 }];
 const bpm = 135;
+const waveVids = vids.filter((str) => str.startsWith("/waves"));
+console.log({ waveVids });
 
 const updateCell = (e: (typeof state)[number][number]) => {
   const newKind = weightedRandom({
@@ -74,7 +76,7 @@ const updateCell = (e: (typeof state)[number][number]) => {
         e.video.src = "";
         break;
       case "video":
-        e.video.src = randomPick(vids);
+        e.video.src = randomPick(waveVids);
         break;
     }
     e.kind = newKind;
