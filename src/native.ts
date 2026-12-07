@@ -43,14 +43,18 @@ const state = Array(nbw)
       }),
   );
 
+const alwaysBlack = [{ x: 0, y: 0 }];
+
 const plan1a = () => {
-  state.forEach((col) =>
-    col.forEach((e) => {
-      if (Math.random() < 0.005) {
+  state.forEach((col, x) =>
+    col.forEach((e, y) => {
+      if (alwaysBlack.find((item) => item.x === x && item.y === y)) return;
+
+      if (Math.random() < 0.001) {
         const newKind = weightedRandom({
           black: 10,
-          white: 1,
-          teal: 1,
+          white: 2,
+          teal: 0,
           video: 1,
         });
         if (newKind !== e.kind) {
