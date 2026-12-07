@@ -13,9 +13,6 @@ const weightedRandom = <T extends string>(weights: Record<T, number>) => {
 
 const nbw = 9;
 const nbh = 6;
-const sizeBig = 60;
-const sizeSmall = 45;
-const margin = 2;
 
 const bottomMask = document.createElement("div");
 bottomMask.classList.add("bottom-mask");
@@ -49,7 +46,7 @@ const state = Array(nbw)
 const plan1a = () => {
   state.forEach((col) =>
     col.forEach((e) => {
-      if (Math.random() < 0.01) {
+      if (Math.random() < 0.005) {
         const newKind = weightedRandom({
           black: 10,
           white: 1,
@@ -72,9 +69,22 @@ const plan1a = () => {
               break;
             case "video":
               e.video.src = "/vids/14199827_360_640_30fps.mp4";
+              e.video.playbackRate = 0.25;
               break;
           }
           e.kind = newKind;
+        }
+      }
+
+      if (e.strobing) {
+        if (Math.random() < 0.05) {
+          e.strobing = false;
+          e.cell.classList.remove("strobing");
+        }
+      } else {
+        if (Math.random() < 0.01) {
+          e.strobing = true;
+          e.cell.classList.add("strobing");
         }
       }
     }),
