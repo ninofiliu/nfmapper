@@ -50,6 +50,7 @@ const state = Array(nbw)
   );
 
 const alwaysBlack = [{ x: 0, y: 0 }];
+const bpm = 135;
 
 const updateCell = (e: (typeof state)[number][number]) => {
   const newKind = weightedRandom({
@@ -80,34 +81,35 @@ const updateCell = (e: (typeof state)[number][number]) => {
   }
 };
 
-const plan1a = () => {
-  state.forEach((col, x) =>
-    col.forEach((e, y) => {
-      if (alwaysBlack.find((item) => item.x === x && item.y === y)) return;
-
-      if (Math.random() < 0.001) {
-        updateCell(e);
-      }
-
-      if (e.strobing) {
-        if (Math.random() < 0.05) {
-          e.strobing = false;
-          e.cell.classList.remove("strobing");
-        }
-      } else {
-        if (Math.random() < 0.01) {
-          e.strobing = true;
-          e.cell.classList.add("strobing");
-        }
-      }
-    }),
-  );
-  requestAnimationFrame(plan1a);
-};
-
 state.forEach((col) =>
   col.forEach((e) => {
     updateCell(e);
   }),
 );
-plan1a();
+setInterval(
+  () => {
+    document.body.style.filter = document.body.style.filter ? "" : "invert(1)";
+    state.forEach((col, x) =>
+      col.forEach((e, y) => {
+        if (alwaysBlack.find((item) => item.x === x && item.y === y)) return;
+
+        if (Math.random() < 0.2) {
+          updateCell(e);
+        }
+
+        if (e.strobing) {
+          if (Math.random() < 0.5) {
+            e.strobing = false;
+            e.cell.classList.remove("strobing");
+          }
+        } else {
+          if (Math.random() < 0.1) {
+            e.strobing = true;
+            e.cell.classList.add("strobing");
+          }
+        }
+      }),
+    );
+  },
+  (1000 * 60) / bpm,
+);
