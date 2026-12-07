@@ -14,8 +14,11 @@ const weightedRandom = <T extends string>(weights: Record<T, number>) => {
 
 const randomPick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 
-const nbw = 9;
-const nbh = 6;
+const searchParams = new URLSearchParams(window.location.search);
+const nbw = Number(searchParams.get("nbw")) || 9;
+const nbh = Number(searchParams.get("nbh")) || 6;
+document.documentElement.style.setProperty("--nbw", String(nbw));
+document.documentElement.style.setProperty("--nbh", String(nbh));
 
 const bottomMask = document.createElement("div");
 bottomMask.classList.add("bottom-mask");
