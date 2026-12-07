@@ -1,28 +1,84 @@
 import "./native.css";
 
+const weightedRandom = <T extends string>(weights: Record<T, number>) => {
+  const entries = Object.entries(weights) as [T, number][];
+  const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
+  let roll = Math.random() * total;
+  for (const [key, weight] of entries) {
+    roll -= weight;
+    if (roll < 0) return key;
+  }
+  return entries[entries.length - 1][0];
+};
+
 const nbw = 9;
 const nbh = 6;
 const sizeBig = 60;
 const sizeSmall = 45;
 const margin = 2;
 
+const bottomMask = document.createElement("div");
+bottomMask.classList.add("bottom-mask");
+document.body.append(bottomMask);
+
 const state = Array(nbw)
   .fill(null)
   .map(() =>
     Array(nbh)
       .fill(null)
-      .map(() => ({})),
+      .map(() => {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        document.body.append(cell);
+        const video = document.createElement("video");
+        cell.append(video);
+
+        video.muted = true;
+        video.loop = true;
+        video.autoplay = true;
+
+        return {
+          cell,
+          video,
+          kind: "black" as "black" | "white" | "teal" | "video",
+          strobing: false,
+        };
+      }),
   );
 
-for (let y = 0; y < nbh; y++) {
-  for (let x = 0; x < nbw; x++) {
-    const cell = document.createElement("div");
-    cell.classList.add("cell");
-    document.body.append(cell);
-    cell.innerHTML = "cell";
-  }
-}
-
-const bottomMask = document.createElement("div");
-bottomMask.classList.add("bottom-mask");
-document.body.append(bottomMask);
+const plan1a = () => {
+  state.forEach((col) =>
+    col.forEach((e) => {
+      if (Math.random() < 0.01) {
+        const newKind = weightedRandom({
+          black: 10,
+          white: 1,
+          teal: 1,
+          video: 1,
+        });
+        if (newKind !== e.kind) {
+          switch (newKind) {
+            case "black":
+              e.cell.style.background = "black";
+              e.video.src = "";
+              break;
+            case "white":
+              e.cell.style.background = "white";
+              e.video.src = "";
+              break;
+            case "teal":
+              e.cell.style.background = "var(--teal)";
+              e.video.src = "";
+              break;
+            case "video":
+              e.video.src = "/vids/14199827_360_640_30fps.mp4";
+              break;
+          }
+          e.kind = newKind;
+        }
+      }
+    }),
+  );
+  requestAnimationFrame(plan1a);
+};
+plan1a();
