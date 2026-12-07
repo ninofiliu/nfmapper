@@ -47,7 +47,7 @@ body {
   overflow: hidden;
   position: relative;
   z-index: 1;
-  outline: 2px solid black;
+  border: 1px solid black;
 }
 /* A transparent cell reveals the section of .bg-video sitting behind it,
    since both share the exact same viewport-aligned coordinate space. */

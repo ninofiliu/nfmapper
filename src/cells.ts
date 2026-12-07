@@ -52,7 +52,6 @@ const state = Array(nbw)
 
 const alwaysBlack = [{ x: 0, y: 0 }];
 const waveVids = vids.filter((str) => str.startsWith("/waves"));
-console.log({ waveVids });
 
 const updateCell = (e: (typeof state)[number][number]) => {
   const newKind = weightedRandom({
@@ -90,7 +89,7 @@ state.forEach((col) =>
 );
 setInterval(
   () => {
-    document.body.style.filter = document.body.style.filter ? "" : "invert(1)";
+    // document.body.style.filter = document.body.style.filter ? "" : "invert(1)";
     state.forEach((col, x) =>
       col.forEach((e, y) => {
         if (alwaysBlack.find((item) => item.x === x && item.y === y)) return;
