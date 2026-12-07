@@ -1,4 +1,5 @@
 import "./native.css";
+import vids from "./vids.json";
 
 const weightedRandom = <T extends string>(weights: Record<T, number>) => {
   const entries = Object.entries(weights) as [T, number][];
@@ -10,6 +11,8 @@ const weightedRandom = <T extends string>(weights: Record<T, number>) => {
   }
   return entries[entries.length - 1][0];
 };
+
+const randomPick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 
 const nbw = 9;
 const nbh = 6;
@@ -48,9 +51,9 @@ const alwaysBlack = [{ x: 0, y: 0 }];
 const updateCell = (e: (typeof state)[number][number]) => {
   const newKind = weightedRandom({
     black: 10,
-    white: 2,
+    white: 1,
     teal: 0,
-    video: 1,
+    video: 3,
   });
   if (newKind !== e.kind) {
     switch (newKind) {
@@ -67,7 +70,7 @@ const updateCell = (e: (typeof state)[number][number]) => {
         e.video.src = "";
         break;
       case "video":
-        e.video.src = "/vids/14199827_360_640_30fps.mp4";
+        e.video.src = randomPick(vids);
         break;
     }
     e.kind = newKind;

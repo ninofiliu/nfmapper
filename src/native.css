@@ -34,12 +34,12 @@ body {
   overflow: hidden;
 }
 .cell.strobing {
-  animation: strobe 50ms steps(2, jump-none) infinite;
+  animation: strobe 100ms steps(2, jump-none) infinite;
 }
 @keyframes strobe {
   0%,
   49% {
-    opacity: 0;
+    opacity: 0.6;
   }
   50%,
   100% {
