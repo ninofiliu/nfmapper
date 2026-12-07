@@ -17,6 +17,7 @@ const randomPick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 const searchParams = new URLSearchParams(window.location.search);
 const nbw = Number(searchParams.get("nbw")) || 9;
 const nbh = Number(searchParams.get("nbh")) || 6;
+const bpm = Number(searchParams.get("bpm")) || 120;
 document.documentElement.style.setProperty("--nbw", String(nbw));
 document.documentElement.style.setProperty("--nbh", String(nbh));
 
@@ -50,7 +51,6 @@ const state = Array(nbw)
   );
 
 const alwaysBlack = [{ x: 0, y: 0 }];
-const bpm = 135;
 const waveVids = vids.filter((str) => str.startsWith("/waves"));
 console.log({ waveVids });
 

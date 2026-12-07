@@ -1,0 +1,25 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+.bottom-mask {
+  background-color: black;
+  bottom: 0;
+  height: 15px;
+  left: 0;
+  position: fixed;
+  width: 100%;
+  z-index: 2;
+}
