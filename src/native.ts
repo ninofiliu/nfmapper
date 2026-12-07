@@ -45,39 +45,42 @@ const state = Array(nbw)
 
 const alwaysBlack = [{ x: 0, y: 0 }];
 
+const updateCell = (e: (typeof state)[number][number]) => {
+  const newKind = weightedRandom({
+    black: 10,
+    white: 2,
+    teal: 0,
+    video: 1,
+  });
+  if (newKind !== e.kind) {
+    switch (newKind) {
+      case "black":
+        e.cell.style.background = "black";
+        e.video.src = "";
+        break;
+      case "white":
+        e.cell.style.background = "white";
+        e.video.src = "";
+        break;
+      case "teal":
+        e.cell.style.background = "var(--teal)";
+        e.video.src = "";
+        break;
+      case "video":
+        e.video.src = "/vids/14199827_360_640_30fps.mp4";
+        break;
+    }
+    e.kind = newKind;
+  }
+};
+
 const plan1a = () => {
   state.forEach((col, x) =>
     col.forEach((e, y) => {
       if (alwaysBlack.find((item) => item.x === x && item.y === y)) return;
 
       if (Math.random() < 0.001) {
-        const newKind = weightedRandom({
-          black: 10,
-          white: 2,
-          teal: 0,
-          video: 1,
-        });
-        if (newKind !== e.kind) {
-          switch (newKind) {
-            case "black":
-              e.cell.style.background = "black";
-              e.video.src = "";
-              break;
-            case "white":
-              e.cell.style.background = "white";
-              e.video.src = "";
-              break;
-            case "teal":
-              e.cell.style.background = "var(--teal)";
-              e.video.src = "";
-              break;
-            case "video":
-              e.video.src = "/vids/14199827_360_640_30fps.mp4";
-              e.video.playbackRate = 0.25;
-              break;
-          }
-          e.kind = newKind;
-        }
+        updateCell(e);
       }
 
       if (e.strobing) {
@@ -95,4 +98,10 @@ const plan1a = () => {
   );
   requestAnimationFrame(plan1a);
 };
+
+state.forEach((col) =>
+  col.forEach((e) => {
+    updateCell(e);
+  }),
+);
 plan1a();
