@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: black;
+}
+.stage {
+  aspect-ratio: 1;
+  height: 100vmin;
+  inset: 0;
+  margin: auto;
+  mask-image: radial-gradient(closest-side, black 40%, transparent 100%);
+  position: absolute;
+  width: 100vmin;
+}
+.stage video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
