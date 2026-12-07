@@ -1,4 +1,4 @@
-import "./native2.css";
+import "./full.css";
 
 const weightedRandom = <T extends string>(weights: Record<T, number>) => {
   const entries = Object.entries(weights) as [T, number][];
@@ -22,7 +22,7 @@ document.documentElement.style.setProperty("--nbh", String(nbh));
 // its own section of the grid, so all video cells stay perfectly in sync.
 const bgVideo = document.createElement("video");
 bgVideo.classList.add("bg-video");
-bgVideo.src = "/vids/12692562_960_540_60fps.mp4";
+bgVideo.src = "/ocean/8438287-hd_1920_1080_30fps.mp4";
 bgVideo.muted = true;
 bgVideo.loop = true;
 bgVideo.autoplay = true;

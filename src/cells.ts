@@ -1,4 +1,4 @@
-import "./native.css";
+import "./cells.css";
 import vids from "./vids.json";
 
 const weightedRandom = <T extends string>(weights: Record<T, number>) => {
